@@ -29,7 +29,9 @@ Bioinformatics, BIB-26-2876). New code is in `revision_r1.py` (outputs in `resul
   ALT-like label with WGS ALT.
 - What the proxy models learn: label-component contrasts, gene-level comparison of proxy-label and direct-assay
   associations, ATRX/DAXX immunoblots and an exploratory analysis of TERRA detection.
-- Exact cohort sizes and positive counts.
+- Exact cohort sizes and positive counts, including the distribution of the released TERT values behind the TERT
+  expression label (1,350 of 1,818 non-expressing tumours at exactly 0; 546 expressing tumours at or below their
+  maximum, 0.049).
 
 ### Corrections
 - `validate.py`: donors without a Barthel label are excluded, instead of being counted as label-negative, when the
@@ -45,8 +47,13 @@ Bioinformatics, BIB-26-2876). New code is in `revision_r1.py` (outputs in `resul
   model; Figure 7 adds per-cancer rows; Figure 1 lists sequencing depth among the confounding checks.
 - New figures: `fig9_mechanism` (manuscript Figure 8), `figS7_depth_filtering`, `figS8_calibration`; Figure S3 adds
   the five-repeat null.
-- Supplementary Tables S3-S9 are written by `latex_tables_r1()` to `results_r1/tables_r1.tex`.
-- `export_eps.py` writes the EPS files required by the journal's LaTeX submission route.
+- Supplementary Tables S3-S9 are written by `latex_tables_r1()` to `results_r1/tables_r1.tex`; Table S9e gives
+  median ALT-proxy probabilities in LGG by glioma subtype and label group.
+- Paired differences in the supplementary tables are looked up per task (an earlier build showed ALT values in
+  some TERT rows of Tables S4b, S6a and S8c); missing values print as "--".
+- The survival forest plot's "Estimate" header no longer touches the title.
+- `export_eps.py` writes EPS copies of the main figures (ignored by git; the journal upload uses 600-dpi TIFF,
+  because ScholarOne failed to convert EPS files in the original submission).
 
 ### Tests
 - `tests/test_revision_r1.py`: training-fold-only low-expression filter, TPM threshold, within-cancer AUROC, Barthel
