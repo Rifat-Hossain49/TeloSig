@@ -120,6 +120,37 @@ These commands are documented for reproducibility, not as a request to run them 
 | `collect_v3.py` | non-destructive result collection with hashes |
 | `audit_v3.py` | read-only acceptance checks for a completed run |
 | `METHODS_AUDIT.md` | reviewer concern-to-implementation traceability |
+| `revision_r1.py` | analyses added in the first journal revision (v1.1.0); outputs in `results_r1/` |
+| `export_eps.py` | EPS export of the main figures for the LaTeX submission |
+
+## First revision analyses (v1.1.0)
+
+`revision_r1.py` adds the analyses requested in the first round of peer review. Every sub-command reuses the released
+outer folds, metrics and stratified bootstrap, so new and released estimates are paired. Outputs go to `results_r1/`
+and the additional locked models to `data/frozen_r1/`; `results_v3/` and `data/frozen_v3/` are only read, except for the
+documented v1.1.0 correction recorded in `results_v3/collection_manifest.json`.
+
+| Sub-command | Analysis |
+|---|---|
+| `harmonise` | applies the one HGNC rename (C12orf54 -> LYLDT1) that separates a local HGNC download from the released runs |
+| `null5` | random-panel null on all five repeats with Clopper-Pearson Monte Carlo intervals (checks the released values) |
+| `lock`, `geneonly` | locked curated-panel and whole-transcriptome LR models (gene terms only); CV benchmark of that specification |
+| `wu_build`, `wu` | full-gene Cell Model Passports matrix; Wu 2025 validation of every locked model; calibration in the large |
+| `wgs`, `patch_barthel` | WGS ALT validation by cancer type with CIs; Barthel-label agreement; corrected comparator rows |
+| `depth_metrics`, `depth` | library size and detected genes; depth-only, depth-adjusted and depth-stratified models |
+| `filter` | within-fold low-expression filter for whole-transcriptome LR and the nested compact signature |
+| `cnv_build`, `cnv` | GISTIC2 matrix; region- and arm-level exclusions, glioma-subtype arms, arm-mean joint model |
+| `decompose`, `mechanism`, `terra` | label-component contrasts; proxy-label versus direct-assay gene associations; TERRA |
+| `cohorts` | exact cohort sizes and positive counts |
+
+```powershell
+$env:TMM_ROOT = 'path/to/data/root'            # contains data/raw and data/processed
+$env:TMM_RESULTS_DIR = 'results_r1'; $env:TMM_FROZEN_DIR = 'data/frozen_v3'
+python data_build.py --transcriptome-tcga        # if transcriptome.npy is not yet built
+python revision_r1.py harmonise null5 lock wu_build wu wgs patch_barthel depth_metrics depth filter cnv_build cnv decompose mechanism terra geneonly cohorts
+$env:TMM_RESULTS_DIR = 'results_v3'; $env:TMM_FIGURES_DIR = 'figures_r1'
+python export_eps.py figures_r1/eps             # figures, Supplementary Tables S2-S9 and EPS files
+```
 
 ## Data provenance
 
@@ -131,8 +162,9 @@ source identifiers are fixed in `config.py`.
 
 ## Versions
 
-See `CHANGELOG.md`. v1.0.1 corrects the WGS-validation labelling of five donors without an ALT probability
-and the figure labels; v1.0.0 is the original manuscript release.
+See `CHANGELOG.md`. v1.1.0 adds the first-revision analyses and corrects the Barthel-label comparator; v1.0.1
+corrects the WGS-validation labelling of five donors without an ALT probability and the figure labels; v1.0.0 is
+the original manuscript release.
 
 ## Citation
 

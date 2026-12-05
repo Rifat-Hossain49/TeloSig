@@ -24,6 +24,13 @@
 | Multiplicity unclear | Primary contrasts are named; survival and exploratory families report adjusted results. | Passed |
 | Locked model not deployable | JSON artifacts contain full coefficients, preprocessing parameters, formula and threshold. | Passed |
 | v2/v3 result mixing | Versioned collector, hashes, explicit v3 paths and read-only audit prevent mixing. | Passed |
+| Compact model alone used for external validation (first revision) | Locked curated-panel and whole-transcriptome LR models are evaluated in Wu 2025 and against WGS evidence alongside the 60-gene signature (`revision_r1.py lock`, `wu`, `wgs`). | Added in v1.1.0 |
+| Library depth and near-zero transcripts (first revision) | Library size and detected-gene counts versus labels and scores; depth-only, depth-adjusted and depth-stratified models; within-fold low-expression filter for transcriptome LR and the full nested signature (`depth`, `filter`). | Added in v1.1.0 |
+| Cancer-type indicators at external scoring (first revision) | Locked models contain gene terms only; the gene-only specification is benchmarked on the released folds; calibration in the large compares TCGA and cell lines (`geneonly`, `wu`). | Documented in v1.1.0 |
+| WGS results by cancer type (first revision) | Per-cancer AUROCs with bootstrap CIs and exact Mann-Whitney p; Barthel-label agreement restricted to donors with a label (`wgs`, `patch_barthel`). | Added and corrected in v1.1.0 |
+| Random-panel null on one repeat (first revision) | The same 1,000 random sets are evaluated on all five repeats, with Clopper-Pearson Monte Carlo intervals; the released single-repeat values are reproduced (`null5`). | Added in v1.1.0 |
+| Label-locus exclusion of gene-level CNV (first revision) | Cytoband- and arm-level exclusions, glioma-subtype arms, arm-mean joint model and neighbour-redundancy diagnostics (`cnv`). | Added in v1.1.0 |
+| What the proxy models learn (first revision) | Label-component contrasts, proxy-label versus direct-assay gene profiles, ATRX/DAXX immunoblots and exploratory TERRA detection (`decompose`, `mechanism`, `terra`). | Added in v1.1.0 |
 
 The remaining scientific limitation cannot be repaired computationally: no independent patient cohort currently
 provides matched RNA-seq and direct C-circle/APB or equivalent phenotypic ALT measurements at adequate scale.
