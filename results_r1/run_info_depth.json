@@ -1,0 +1,12 @@
+{
+ "step": "depth",
+ "python": "3.13.15",
+ "numpy": "2.1.3",
+ "pandas": "2.3.3",
+ "scikit-learn": "1.6.1",
+ "finished": "2026-12-05 13:11:33",
+ "tasks": [
+  "tel",
+  "alt"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "step": "harmonise",
+ "python": "3.13.15",
+ "numpy": "2.1.3",
+ "pandas": "2.3.3",
+ "scikit-learn": "1.6.1",
+ "finished": "2026-12-05 10:30:12",
+ "renames": {
+  "C12orf54": "LYLDT1"
+ },
+ "genes": 19080
+}

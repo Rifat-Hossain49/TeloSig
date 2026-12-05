@@ -1,0 +1,13 @@
+task,check,value
+alt,max |rebuilt - released| CNV-only OOF,0.0005246476399773936
+alt,"CNV genes removed: label-locus cytobands (Xq21, 6p21) excluded",290.0
+alt,"CNV genes removed: label-locus arms (Xq, 6p) excluded",922.0
+alt,"CNV genes removed: glioma subtype arms (1p, 19q, 7, 10) excluded",3120.0
+alt,ATRX (Xq21.1): median Spearman with genes in Xq21 (n=35),0.8167409796244718
+alt,ATRX: genes on arm Xq with Spearman > 0.9,4.0
+alt,DAXX (6p21.32): median Spearman with genes in 6p21 (n=253),0.949575548559652
+alt,DAXX: genes on arm 6p with Spearman > 0.9,217.0
+tel,rebuilt CNV matrix verified on the ALT task (same matrix); TERT CNV-only model not refitted,
+tel,CNV genes removed: label-locus arm (5p) excluded,118.0
+tel,TERT (5p15.33): median Spearman with genes in 5p15 (n=49),0.9498090161333808
+tel,TERT: genes on arm 5p with Spearman > 0.9,38.0

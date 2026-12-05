@@ -368,7 +368,7 @@ def fig_survival():
         ax.plot(r.HR_per_SD, yi, "s", ms=5, color=c, mec="white", mew=0.8)
         ax.text(1.04, yi, f"HR {r.HR_per_SD:.2f}   FDR {q:.3f}   {int(r.events):,} events",
                 transform=ax.get_yaxis_transform(), va="center", fontsize=6.5, color=INK2)
-    ax.text(1.04, ys.max() + 0.9, "Estimate", transform=ax.get_yaxis_transform(), va="center", fontsize=7,
+    ax.text(1.04, ys.max() + 0.75, "Estimate", transform=ax.get_yaxis_transform(), va="center", fontsize=7,
             color=INK, weight="bold")
     ax.axvline(1, color=AXIS, lw=1)
     ax.set_xscale("log")
@@ -376,7 +376,7 @@ def fig_survival():
     ax.set_xticks(ticks, [f"{t:g}" for t in ticks])
     ax.minorticks_off()
     ax.set_yticks(ys, s.label, fontsize=6.5)
-    ax.set_ylim(ys.min() - 0.8, ys.max() + 0.8)
+    ax.set_ylim(ys.min() - 0.8, ys.max() + 1.2)
     ax.set_xlabel("Hazard ratio per SD of cross-validated score (95% CI)")
     ax.set_title("Association with clinical outcome within cancer types", fontsize=8.5, color=INK, loc="left")
     ax.grid(axis="y", visible=False)
@@ -827,10 +827,12 @@ def _longtable(title, header, rows, colspec):
     return out + ["\\end{longtable}", ""]
 
 
-def _pair_lookup(pairs, a, b, metric="within_AUROC"):
+def _pair_lookup(pairs, a, b, metric="within_AUROC", task=None):
     if pairs is None:
         return "--", "--"
     q = pairs[(pairs.model_a == a) & (pairs.model_b == b) & (pairs.metric == metric)]
+    if task is not None and "task" in pairs.columns:          # the same model names occur in every task
+        q = q[q.task == task]
     if q.empty:
         return "--", "--"
     r = q.iloc[0]
@@ -868,13 +870,13 @@ def latex_tables_r1():
         refs = {"LR (panel) + depth covariates": "LR (panel)", TW + " + depth covariates": TW,
                 "Depth only (cancer + library size + detected genes)": "Cancer type only"}
         for r in m.itertuples():
-            d, p = _pair_lookup(mp, r.model, refs.get(r.model, "")) if r.model in refs else ("--", "--")
+            d, p = _pair_lookup(mp, r.model, refs.get(r.model, ""), task=r.task) if r.model in refs else ("--", "--")
             rows.append([task_name.get(r.task, r.task), _tex(r.model), _ci(r.within_AUROC, r.within_AUROC_lo, r.within_AUROC_hi),
                          d, p])
         if f is not None:
             for r in f.itertuples():
                 if "filtered" in r.model:
-                    d, p = _pair_lookup(fp, r.model, r.model.replace(", low-expression filtered", ""))
+                    d, p = _pair_lookup(fp, r.model, r.model.replace(", low-expression filtered", ""), task=r.task)
                     rows.append([task_name.get(r.task, r.task), _tex(r.model),
                                  _ci(r.within_AUROC, r.within_AUROC_lo, r.within_AUROC_hi), d, p])
         if s is not None:
@@ -912,7 +914,7 @@ def latex_tables_r1():
         rows = []
         for r in k.itertuples():
             ref = "CNV only" if r.model.startswith("CNV only,") or r.model == "CNV arm means only" else "Expression only"
-            d, p = _pair_lookup(kp, r.model, ref)
+            d, p = _pair_lookup(kp, r.model, ref, task=r.task)
             rows.append([task_name.get(r.task, r.task), _tex(r.model),
                          _ci(r.within_AUROC, r.within_AUROC_lo, r.within_AUROC_hi),
                          f"{d} vs. {ref}" if d != "--" else "--", p])
@@ -921,7 +923,8 @@ def latex_tables_r1():
             ["Task", "Model", "Within-cancer AUROC [95\\% CI]", "Paired $\\Delta$ [95\\% CI]", "$p$"],
             rows, R(0.15) + R(0.33) + P(0.17) + R(0.24) + P(0.06))]
     if kd is not None:
-        rows = [[task_name.get(r.task, r.task), _tex(r.check), f"{r.value:.3g}"] for r in kd.itertuples()]
+        rows = [[task_name.get(r.task, r.task), _tex(r.check), f"{r.value:.3g}" if pd.notna(r.value) else "--"]
+                for r in kd.itertuples()]
         out += ["% ---- Table S6b", *_longtable("Table S6b. Copy-number diagnostics", ["Task", "Check", "Value"],
                                                  rows, R(0.18) + R(0.62) + P(0.12))]
 
@@ -983,7 +986,7 @@ def latex_tables_r1():
         rows = []
         for r in g.itertuples():
             ref = {"LR (panel), genes only": "LR (panel)", TW + ", genes only": TW}.get(r.model)
-            d, p = _pair_lookup(gp, r.model, ref) if ref else ("--", "--")
+            d, p = _pair_lookup(gp, r.model, ref, task=r.task) if ref else ("--", "--")
             rows.append([task_name.get(r.task, r.task), _tex(r.model), _ci(r.within_AUROC, r.within_AUROC_lo, r.within_AUROC_hi), d, p])
         out += ["% ---- Table S8c", *_longtable(
             "Table S8c. Cross-validated benchmark of the gene-only specification used by the locked models",
@@ -1013,8 +1016,12 @@ def latex_tables_r1():
     mp_ = csv_r1("mechanism_atrx_daxx_protein.csv")
     if mp_ is not None:
         cols = [x for x in mp_.columns if x not in ("protein", "western_blot")]
-        rows = [[_tex(r["protein"]), _tex(r["western_blot"])] + [_tex(f"{r[x]:.3g}" if isinstance(r[x], float) else r[x])
-                                                                for x in cols] for _, r in mp_.iterrows()]
+        def cell(v):
+            if isinstance(v, float):
+                return f"{v:.3g}" if np.isfinite(v) else "--"
+            return v
+        rows = [[_tex(r["protein"]), _tex(r["western_blot"])] + [_tex(cell(r[x])) for x in cols]
+                for _, r in mp_.iterrows()]
         width = 0.80 / max(1, len(cols))
         out += ["% ---- Table S9c", *_longtable(
             "Table S9c. ATRX and DAXX immunoblots in the Wu 2025 atlas",
@@ -1028,6 +1035,14 @@ def latex_tables_r1():
         out += ["% ---- Table S9d", *_longtable(
             "Table S9d. Exploratory: TERRA detection (Barthel et al.) versus WGS-derived ALT",
             ["Comparison", "Scope", "$n$", "ALT", "AUROC [95\\% CI]"], rows, R(0.42) + R(0.18) + P(0.06) + P(0.06) + P(0.20))]
+    gs = csv_r1("label_decomposition_group_scores.csv")
+    if gs is not None and "subtype" in gs.columns:
+        q = gs[(gs.task == "alt") & (gs.cancer == "LGG") & (gs.subtype != "all")]
+        rows = [[_tex(r.subtype), _tex(r.group), f"{int(r.n)}", f"{r.median_score:.2f}"] for r in q.itertuples()]
+        out += ["% ---- Table S9e", *_longtable(
+            "Table S9e. Median cross-validated whole-transcriptome ALT-proxy probability in LGG, by glioma subtype "
+            "and label group", ["Glioma subtype", "Label group", "$n$", "Median probability"], rows,
+            R(0.20) + R(0.45) + P(0.08) + P(0.15))]
     if out:
         (R1 / "tables_r1.tex").write_text("\n".join(out), encoding="utf-8")
 

@@ -171,6 +171,16 @@ def cohorts():
     ext_lab = lab[lab.extended]
     add("TCGA", "Extended set with RNA-seq (TMM annotation available)", len(ext_lab),
         ext_lab.y_alt.sum(), "ALT-like", f"TERT-expressing: {int(ext_lab.y_tel.sum())}")
+    # provenance of the TERT expression label: the released status cannot be reproduced from one cut-off on the
+    # TERT values released in the same table (Reviewer 2, comment 1)
+    tert = st1.set_index("SampleID")["TERTexpr"].reindex(ext_lab["sample"]).astype(float).values
+    expressed = ext_lab.y_tel.values.astype(bool)
+    ceiling = float(np.nanmax(tert[~expressed]))
+    add("TCGA TERT label provenance", "TERT non-expressing tumours (extended set with RNA-seq)", (~expressed).sum(),
+        int(np.sum(tert[~expressed] == 0)), "TERT value exactly 0",
+        f"maximum TERT value among non-expressing tumours: {ceiling:.4f}")
+    add("TCGA TERT label provenance", "TERT-expressing tumours (extended set with RNA-seq)", expressed.sum(),
+        int(np.sum(tert[expressed] <= ceiling)), "TERT value at or below the non-expressing maximum")
     for task, title, positive in [("alt", "ALT proxy, primary cohort (LGG, GBM, SARC)", "ALT-like"),
                                   ("alt_noATRX", "ALT proxy without ATRX/DAXX inputs (ablation)", "ALT-like"),
                                   ("alt_pan", "ALT proxy, pan-cancer (secondary)", "ALT-like"),
@@ -287,8 +297,11 @@ def decompose():
                                 np.where(~tert_expr, "ATRX/DAXX wt, TERT non-expr", "ATRX/DAXX wt, TERT expr")))
         df = pd.DataFrame({"cancer": cancer, "subtype": subtype, "group": grp, "score": s})
         for keys, d in df.groupby(["cancer", "group"]):
-            group_rows.append({"task": task, "cancer": keys[0], "group": keys[1], "n": len(d),
+            group_rows.append({"task": task, "cancer": keys[0], "subtype": "all", "group": keys[1], "n": len(d),
                                "median_score": d.score.median()})
+        for keys, d in df[df.cancer.isin(["LGG", "GBM"])].groupby(["cancer", "subtype", "group"]):
+            group_rows.append({"task": task, "cancer": keys[0], "subtype": str(keys[1]).replace("GBM_LGG.", ""),
+                               "group": keys[2], "n": len(d), "median_score": d.score.median()})
         if task == "alt":
             st = st1.reindex(sample)
             pos = y == 1
@@ -1047,18 +1060,22 @@ def _cnv(tasks):
                                 y=y, cancer=cov.cancer.values, sample=d["sample"].values)
             return value
 
-        # reproduce the released CNV-only model as a data check
-        new["CNV only (rebuilt matrix)"] = cached_cv("CNV only (rebuilt matrix)", lambda: E.run_cv(
-            lambda s: Select(SkModel("lr_wide", "clf", s), cnv_genes, ["cancer"]), cnvm, cov, y, folds))
-        diag.append({"task": task, "check": "max |rebuilt - released| CNV-only OOF",
-                     "value": float(np.nanmax(np.abs(new["CNV only (rebuilt matrix)"] - rel["CNV_only"])))})
+        # reproduce the released CNV-only model as a data check (once: the rebuilt matrix is shared by both
+        # tasks, and each TERT-cohort gene-level model takes about 30 minutes)
+        if task == "alt":
+            new["CNV only (rebuilt matrix)"] = cached_cv("CNV only (rebuilt matrix)", lambda: E.run_cv(
+                lambda s: Select(SkModel("lr_wide", "clf", s), cnv_genes, ["cancer"]), cnvm, cov, y, folds))
+            diag.append({"task": task, "check": "max |rebuilt - released| CNV-only OOF",
+                         "value": float(np.nanmax(np.abs(new["CNV only (rebuilt matrix)"] - rel["CNV_only"])))})
+        else:
+            diag.append({"task": task, "check": "rebuilt CNV matrix verified on the ALT task (same matrix); "
+                         "TERT CNV-only model not refitted", "value": np.nan})
         if task == "alt":
             sets = {"label-locus cytobands (Xq21, 6p21) excluded": ("Xq21", "6p21"),
                     "label-locus arms (Xq, 6p) excluded": ("Xq", "6p"),
                     "glioma subtype arms (1p, 19q, 7, 10) excluded": ("1p", "19q", "7p", "7q", "10p", "10q")}
         else:
-            sets = {"label-locus cytoband (5p15) excluded": ("5p15",),
-                    "label-locus arm (5p) excluded": ("5p",)}
+            sets = {"label-locus arm (5p) excluded": ("5p",)}
         for title, prefixes in sets.items():
             keep = [g for g in cnv_genes if not any(location.get(g, "").startswith(p) for p in prefixes)]
             diag.append({"task": task, "check": f"CNV genes removed: {title}", "value": len(cnv_genes) - len(keep)})
