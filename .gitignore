@@ -28,3 +28,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Regenerable EPS copies of the revision figures (export_eps.py); the journal upload uses TIFF
+figures_r1/eps/

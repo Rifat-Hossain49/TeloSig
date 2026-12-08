@@ -1,0 +1,25 @@
+task,contrast,model,n,n_target,within_AUROC,lo,hi,cancers_entering,pooled_AUROC
+alt,"ATRX/DAXX altered vs wild type, among TERT-non-expressing tumours",LR (panel),427,257,0.7401996797681499,0.680414813261784,0.794439567972113,3,0.8273517967498283
+alt,"ATRX/DAXX altered vs wild type, among TERT-non-expressing tumours","LR (signature, K=60)",427,257,0.7634645573718724,0.6991859611711503,0.8247181761236919,3,0.8483176928358892
+alt,"ATRX/DAXX altered vs wild type, among TERT-non-expressing tumours",LR (whole transcriptome),427,257,0.8127440469699634,0.7606165866547975,0.8614793397024251,3,0.8776150148775463
+alt,"TERT non-expressing vs expressing, among ATRX/DAXX-altered tumours",LR (panel),280,257,0.6569380579146991,0.5343799065858249,0.7828321509431129,2,0.6795804432414143
+alt,"TERT non-expressing vs expressing, among ATRX/DAXX-altered tumours","LR (signature, K=60)",280,257,0.7707177043854978,0.6667594545177065,0.851900150350432,2,0.7580781593638978
+alt,"TERT non-expressing vs expressing, among ATRX/DAXX-altered tumours",LR (whole transcriptome),280,257,0.7715513229104007,0.6685285395562822,0.8670189698525003,2,0.7854846895618338
+alt,"ATRX/DAXX altered vs wild type, among TERT-expressing tumours",LR (panel),445,23,0.8458972688074647,0.7334612566374509,0.9363147448769497,2,0.8453533896558829
+alt,"ATRX/DAXX altered vs wild type, among TERT-expressing tumours","LR (signature, K=60)",445,23,0.8760768776619586,0.765987402553039,0.9547770914324102,2,0.9010921079744488
+alt,"ATRX/DAXX altered vs wild type, among TERT-expressing tumours",LR (whole transcriptome),445,23,0.8469659266002028,0.7119935144147337,0.9465409291633959,2,0.8829589944364311
+alt,"TERT non-expressing vs expressing, among ATRX/DAXX-wild-type tumours",LR (panel),592,170,0.6129393757185722,0.5447292170494507,0.6793259010051559,3,0.6436715918594926
+alt,"TERT non-expressing vs expressing, among ATRX/DAXX-wild-type tumours","LR (signature, K=60)",592,170,0.7024619115554078,0.6345734801440253,0.7618254911774556,3,0.6833983830499024
+alt,"TERT non-expressing vs expressing, among ATRX/DAXX-wild-type tumours",LR (whole transcriptome),592,170,0.6896974905335416,0.6179917142612119,0.7527484412090922,3,0.7408976860886535
+alt_pan,"ATRX/DAXX altered vs wild type, among TERT-non-expressing tumours",LR (panel),1818,301,0.7324761657145741,0.6686494074795588,0.8031888748170805,5,0.9150009745585469
+alt_pan,"ATRX/DAXX altered vs wild type, among TERT-non-expressing tumours","LR (signature, K=60)",1818,301,0.6773356258502046,0.5863286768847231,0.7740241012326228,5,0.929321510149644
+alt_pan,"ATRX/DAXX altered vs wild type, among TERT-non-expressing tumours",LR (whole transcriptome),1818,301,0.7266308217533984,0.6315300003255294,0.8152645619959947,5,0.9186539265949363
+alt_pan,"TERT non-expressing vs expressing, among ATRX/DAXX-altered tumours",LR (panel),511,301,0.6754940150399767,0.5470964762493511,0.7907242154167309,3,0.9198228128460687
+alt_pan,"TERT non-expressing vs expressing, among ATRX/DAXX-altered tumours","LR (signature, K=60)",511,301,0.7215243397908302,0.6166642986360427,0.8300879783285188,3,0.9261825660496756
+alt_pan,"TERT non-expressing vs expressing, among ATRX/DAXX-altered tumours",LR (whole transcriptome),511,301,0.7589514695410456,0.6455916363024344,0.8628301831764346,3,0.9275747508305647
+alt_pan,"ATRX/DAXX altered vs wild type, among TERT-expressing tumours",LR (panel),4970,210,0.5838883949777076,0.5401662638539828,0.6296791812733988,13,0.5326800720288115
+alt_pan,"ATRX/DAXX altered vs wild type, among TERT-expressing tumours","LR (signature, K=60)",4970,210,0.5669149882597131,0.5176543404446533,0.613450692770654,13,0.5313355342136855
+alt_pan,"ATRX/DAXX altered vs wild type, among TERT-expressing tumours",LR (whole transcriptome),4970,210,0.5753131109551616,0.5230991158392505,0.6253869495593678,13,0.5597859143657463
+alt_pan,"TERT non-expressing vs expressing, among ATRX/DAXX-wild-type tumours",LR (panel),6277,1517,0.5616208087642099,0.5365830656467157,0.5867874566536719,23,0.6552685807348648
+alt_pan,"TERT non-expressing vs expressing, among ATRX/DAXX-wild-type tumours","LR (signature, K=60)",6277,1517,0.5718283874420217,0.5464338421536041,0.597264529337899,23,0.597960093727669
+alt_pan,"TERT non-expressing vs expressing, among ATRX/DAXX-wild-type tumours",LR (whole transcriptome),6277,1517,0.6099626086990467,0.5853551647656934,0.6345540011570775,23,0.7062156899674834

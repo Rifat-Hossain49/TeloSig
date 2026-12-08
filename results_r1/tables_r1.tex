@@ -1,0 +1,611 @@
+% ---- Table S3
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}p{0.06\textwidth}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\multicolumn{6}{@{}l}{\textbf{Table S3. Cohort sizes and positive counts}} \\
+\toprule
+Group & Cohort or subset & $n$ & Positives & Positive class & Note \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textbf{Table S3. Cohort sizes and positive counts (continued)}} \\
+\toprule
+Group & Cohort or subset & $n$ & Positives & Positive class & Note \\
+\midrule
+\endhead
+\midrule \multicolumn{6}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+TCGA & Barthel et al. paired set & 8,953 & -- &  & one tumour per patient \\
+TCGA & Paired set with Toil RNA-seq & 8,254 & -- &  & 31 cancer types \\
+TCGA & Extended set with RNA-seq (TMM annotation available) & 6,788 & 301 & ALT-like & TERT-expressing: 4970 \\
+TCGA TERT label provenance & TERT non-expressing tumours (extended set with RNA-seq) & 1,818 & 1,350 & TERT value exactly 0 & maximum TERT value among non-expressing tumours: 0.0490 \\
+TCGA TERT label provenance & TERT-expressing tumours (extended set with RNA-seq) & 4,970 & 546 & TERT value at or below the non-expressing maximum &  \\
+TCGA benchmark & ALT proxy, primary cohort (LGG, GBM, SARC) & 872 & 257 & ALT-like & 3 cancer types \\
+TCGA benchmark &   ALT proxy cohort: LGG & 494 & 191 & ALT-like & enters within-cancer AUROC \\
+TCGA benchmark &   ALT proxy cohort: GBM & 135 & 5 & ALT-like & fewer than 10 in a class: excluded from within-cancer AUROC \\
+TCGA benchmark &   ALT proxy cohort: SARC & 243 & 61 & ALT-like & enters within-cancer AUROC \\
+TCGA benchmark & ALT proxy without ATRX/DAXX inputs (ablation) & 872 & 257 & ALT-like & 3 cancer types \\
+TCGA benchmark & ALT proxy, pan-cancer (secondary) & 6,788 & 301 & ALT-like & 31 cancer types \\
+TCGA benchmark & TERT expression proxy (all cancers) & 6,788 & 4,970 & TERT expressed & 31 cancer types \\
+TCGA benchmark &   TERT proxy: cancer types entering within-cancer AUROC & 22 & -- &  & ACC, BLCA, BRCA, CHOL, ESCA, GBM, HNSC, KICH, KIRC, KIRP, LAML, LGG, LIHC, LUAD, PAAD, PCPG, PRAD, SARC, SKCM, STAD, THCA, UVM \\
+TCGA benchmark & TERT expression proxy without 5p15 genes & 6,788 & 4,970 & TERT expressed & 31 cancer types \\
+TCGA benchmark & WGS ALT phenotype (direct training) & 697 & 79 & WGS ALT probability > 0.5 & 21 cancer types \\
+TCGA benchmark & Telomere length (WGS and low-pass samples) & 1,698 & -- &  & 24 cancer types \\
+Copy-number controls & ALT proxy, tumours with matched GISTIC2 copy number & 872 & 257 & ALT-like & 17243 expression genes, 17244 CNV genes \\
+Copy-number controls & TERT proxy, tumours with matched GISTIC2 copy number & 6,729 & 4,917 & TERT expressed & 17243 expression genes, 17244 CNV genes \\
+Locked-model training & ALT signature (PCAWG donors excluded) & 794 & 243 &  &  \\
+Locked-model training & ALT signature (all tumours; cell-line scoring) & 872 & 257 &  &  \\
+Locked-model training & Pan-cancer ALT signature (PCAWG donors excluded) & 6,149 & 284 &  &  \\
+Locked-model training & Pan-cancer ALT signature (all tumours; cell-line scoring) & 6,788 & 301 &  &  \\
+Locked-model training & TERT proxy signature (PCAWG donors excluded) & 6,149 & 4,511 &  &  \\
+Locked-model training & TERT proxy signature (all tumours; cell-line scoring) & 6,788 & 4,970 &  &  \\
+PCAWG-TCGA donors & Donors mapped to TCGA barcodes with Toil RNA-seq & 702 & 134 & TERT DNA alteration & 690 also in the Barthel paired set \\
+PCAWG-TCGA donors & With a WGS ALT probability & 697 & 79 & ALT probability > 0.5 & 5 donors without a probability excluded \\
+PCAWG-TCGA donors & Gliomas and sarcomas with a WGS ALT probability & 82 & 31 & ALT probability > 0.5 &  \\
+PCAWG-TCGA donors &   LGG & 18 & 5 & ALT probability > 0.5 &  \\
+PCAWG-TCGA donors &   GBM & 31 & 4 & ALT probability > 0.5 &  \\
+PCAWG-TCGA donors &   SARC & 33 & 22 & ALT probability > 0.5 &  \\
+Wu 2025 cell lines & Assayed lines in the atlas & 976 & -- &  &  \\
+Wu 2025 cell lines & Matched to Cell Model Passports RNA-seq & 947 & -- &  &  \\
+Wu 2025 cell lines & Unambiguous ALT/ALT-Low versus TEL & 914 & 19 & ALT or ALT-Low & double-positive, double-negative and Other lines excluded \\
+Wu 2025 cell lines & qTRAP activity $\geq$ 2\% of MCF7 (primary) & 947 & 915 & qTRAP $\geq$ 2\% &  \\
+Wu 2025 cell lines & qTRAP activity $\geq$ 10\% of MCF7 (sensitivity) & 947 & 854 & qTRAP $\geq$ 10\% &  \\
+Wu 2025 cell lines & Continuous C-circle measurement & 947 & -- &  &  \\
+Legacy enzymatic panels & bladder cell lines with CCLE expression & 9 & -- &  &  \\
+Legacy enzymatic panels & lung cell lines with CCLE expression & 15 & -- &  &  \\
+Survival (primary models) & ALT proxy score, GBM & 134 & -- &  & complete cases; events: OS age + sex 106, OS age + sex + glioma subtype 106, PFI age + sex 105, PFI age + sex + glioma subtype 105 \\
+Survival (primary models) & ALT proxy score, LGG & 490 & -- &  & complete cases; events: OS age + sex 118, PFI age + sex 185, PFI age + sex + glioma subtype 185 \\
+Survival (primary models) & ALT proxy score, SARC & 243 & -- &  & complete cases; events: OS age + sex 91, PFI age + sex 131 \\
+Survival (primary models) & TERT proxy score, pan-cancer & 6,666 & -- &  & complete cases; events: OS age + sex 1932, PFI age + sex 2173 \\
+\end{longtable}
+
+% ---- Table S4a
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}p{0.17\textwidth}@{}}
+\multicolumn{5}{@{}l}{\textbf{Table S4a. Sequencing depth versus labels and cross-validated scores}} \\
+\toprule
+Task & Depth measure & Compared with & Metric & Estimate [95\% CI] \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S4a. Sequencing depth versus labels and cross-validated scores (continued)}} \\
+\toprule
+Task & Depth measure & Compared with & Metric & Estimate [95\% CI] \\
+\midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+TERT expression proxy & log10 library size & label & within-cancer AUROC & 0.560 [0.538, 0.581] \\
+TERT expression proxy & log10 library size & OOF score: LR (panel) & within-cancer Spearman & -0.053 [-0.077, -0.029] \\
+TERT expression proxy & log10 library size & OOF score: MLP tuned (panel) & within-cancer Spearman & -0.029 [-0.053, -0.005] \\
+TERT expression proxy & log10 library size & OOF score: LR (signature, K=60) & within-cancer Spearman & 0.055 [0.031, 0.080] \\
+TERT expression proxy & log10 library size & OOF score: LR (whole transcriptome) & within-cancer Spearman & 0.060 [0.035, 0.084] \\
+TERT expression proxy & detected genes (TPM > 0) & label & within-cancer AUROC & 0.583 [0.561, 0.605] \\
+TERT expression proxy & detected genes (TPM > 0) & OOF score: LR (panel) & within-cancer Spearman & 0.103 [0.078, 0.126] \\
+TERT expression proxy & detected genes (TPM > 0) & OOF score: MLP tuned (panel) & within-cancer Spearman & 0.078 [0.053, 0.101] \\
+TERT expression proxy & detected genes (TPM > 0) & OOF score: LR (signature, K=60) & within-cancer Spearman & 0.306 [0.282, 0.327] \\
+TERT expression proxy & detected genes (TPM > 0) & OOF score: LR (whole transcriptome) & within-cancer Spearman & 0.170 [0.147, 0.192] \\
+TERT expression proxy & detected genes (TPM $\geq$ 1) & label & within-cancer AUROC & 0.530 [0.507, 0.553] \\
+TERT expression proxy & detected genes (TPM $\geq$ 1) & OOF score: LR (panel) & within-cancer Spearman & 0.013 [-0.011, 0.036] \\
+TERT expression proxy & detected genes (TPM $\geq$ 1) & OOF score: MLP tuned (panel) & within-cancer Spearman & -0.020 [-0.043, 0.003] \\
+TERT expression proxy & detected genes (TPM $\geq$ 1) & OOF score: LR (signature, K=60) & within-cancer Spearman & 0.213 [0.189, 0.236] \\
+TERT expression proxy & detected genes (TPM $\geq$ 1) & OOF score: LR (whole transcriptome) & within-cancer Spearman & 0.008 [-0.015, 0.031] \\
+ALT proxy (gliomas + sarcomas) & log10 library size & label & within-cancer AUROC & 0.483 [0.438, 0.528] \\
+ALT proxy (gliomas + sarcomas) & log10 library size & OOF score: LR (panel) & within-cancer Spearman & -0.004 [-0.069, 0.063] \\
+ALT proxy (gliomas + sarcomas) & log10 library size & OOF score: MLP tuned (panel) & within-cancer Spearman & 0.023 [-0.044, 0.088] \\
+ALT proxy (gliomas + sarcomas) & log10 library size & OOF score: LR (signature, K=60) & within-cancer Spearman & -0.003 [-0.068, 0.062] \\
+ALT proxy (gliomas + sarcomas) & log10 library size & OOF score: LR (whole transcriptome) & within-cancer Spearman & -0.050 [-0.119, 0.015] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM > 0) & label & within-cancer AUROC & 0.456 [0.413, 0.497] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM > 0) & OOF score: LR (panel) & within-cancer Spearman & -0.007 [-0.076, 0.056] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM > 0) & OOF score: MLP tuned (panel) & within-cancer Spearman & 0.026 [-0.043, 0.089] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM > 0) & OOF score: LR (signature, K=60) & within-cancer Spearman & -0.059 [-0.133, 0.006] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM > 0) & OOF score: LR (whole transcriptome) & within-cancer Spearman & -0.028 [-0.099, 0.040] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM $\geq$ 1) & label & within-cancer AUROC & 0.413 [0.372, 0.453] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM $\geq$ 1) & OOF score: LR (panel) & within-cancer Spearman & -0.099 [-0.166, -0.037] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM $\geq$ 1) & OOF score: MLP tuned (panel) & within-cancer Spearman & -0.066 [-0.129, -0.009] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM $\geq$ 1) & OOF score: LR (signature, K=60) & within-cancer Spearman & -0.189 [-0.255, -0.127] \\
+ALT proxy (gliomas + sarcomas) & detected genes (TPM $\geq$ 1) & OOF score: LR (whole transcriptome) & within-cancer Spearman & -0.078 [-0.146, -0.014] \\
+\end{longtable}
+
+% ---- Table S4b
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}p{0.18\textwidth}p{0.18\textwidth}p{0.06\textwidth}@{}}
+\multicolumn{5}{@{}l}{\textbf{Table S4b. Depth-adjusted, depth-stratified and low-expression-filtered models}} \\
+\toprule
+Task & Model & Within-cancer AUROC [95\% CI] & $\Delta$ vs. unadjusted [95\% CI] & $p$ \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S4b. Depth-adjusted, depth-stratified and low-expression-filtered models (continued)}} \\
+\toprule
+Task & Model & Within-cancer AUROC [95\% CI] & $\Delta$ vs. unadjusted [95\% CI] & $p$ \\
+\midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+TERT expression proxy & Cancer type only & 0.470 [0.449, 0.493] & -- & -- \\
+TERT expression proxy & LR (panel) & 0.711 [0.689, 0.732] & -- & -- \\
+TERT expression proxy & Depth only (cancer + library size + detected genes) & 0.586 [0.563, 0.609] & +0.117 [+0.081, +0.149] & $<$0.002 \\
+TERT expression proxy & LR (panel) + depth covariates & 0.727 [0.707, 0.747] & +0.016 [+0.007, +0.025] & $<$0.002 \\
+TERT expression proxy & LR (whole transcriptome) + depth covariates & 0.810 [0.793, 0.827] & +0.001 [-0.000, +0.001] & 0.076 \\
+TERT expression proxy & LR (whole transcriptome) & 0.810 [0.792, 0.826] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & Cancer type only & 0.482 [0.438, 0.528] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (panel) & 0.873 [0.844, 0.901] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & Depth only (cancer + library size + detected genes) & 0.506 [0.464, 0.554] & +0.024 [-0.042, +0.088] & 0.414 \\
+ALT proxy (gliomas + sarcomas) & LR (panel) + depth covariates & 0.872 [0.843, 0.899] & -0.001 [-0.004, +0.002] & 0.560 \\
+ALT proxy (gliomas + sarcomas) & LR (whole transcriptome) + depth covariates & 0.926 [0.907, 0.944] & +0.000 [-0.000, +0.000] & 0.528 \\
+ALT proxy (gliomas + sarcomas) & LR (whole transcriptome) & 0.926 [0.907, 0.944] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (whole transcriptome), low-expression filtered & 0.924 [0.905, 0.944] & -0.002 [-0.006, +0.001] & 0.244 \\
+ALT proxy (gliomas + sarcomas) & LR (signature, K=60), low-expression filtered & 0.936 [0.917, 0.953] & +0.025 [+0.009, +0.040] & 0.002 \\
+TERT expression proxy & LR (whole transcriptome), low-expression filtered & 0.808 [0.789, 0.825] & -0.002 [-0.008, +0.005] & 0.644 \\
+TERT expression proxy & LR (signature, K=60), low-expression filtered & 0.734 [0.714, 0.754] & +0.066 [+0.044, +0.088] & $<$0.002 \\
+TERT expression proxy & LR (panel), within library-size tertiles & 0.734 [0.715, 0.752] & -- & -- \\
+TERT expression proxy & LR (signature, K=60), within library-size tertiles & 0.674 [0.653, 0.693] & -- & -- \\
+TERT expression proxy & LR (whole transcriptome), within library-size tertiles & 0.811 [0.795, 0.828] & -- & -- \\
+TERT expression proxy & MLP tuned (panel), within library-size tertiles & 0.759 [0.740, 0.777] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (panel), within library-size tertiles & 0.873 [0.844, 0.901] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (signature, K=60), within library-size tertiles & 0.911 [0.886, 0.933] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (whole transcriptome), within library-size tertiles & 0.925 [0.904, 0.943] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & MLP tuned (panel), within library-size tertiles & 0.880 [0.854, 0.908] & -- & -- \\
+\end{longtable}
+
+% ---- Table S4c
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\multicolumn{3}{@{}l}{\textbf{Table S4c. Genes retained by the low-expression filter and signature stability}} \\
+\toprule
+Task & Item & Values \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table S4c. Genes retained by the low-expression filter and signature stability (continued)}} \\
+\toprule
+Task & Item & Values \\
+\midrule
+\endhead
+\midrule \multicolumn{3}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) &  & candidate genes: 19049.0; olfactory receptor candidates: 407.0; kept genes min: 14611.0; kept genes max: 14640.0; olfactory receptor kept fold1: 2.0; min fraction tpm ge1: 0.2 \\
+ALT proxy (gliomas + sarcomas) & released & mean jaccard between folds: 0.0618750327466777; locked olfactory receptor genes: 9.0 \\
+ALT proxy (gliomas + sarcomas) & filtered & mean jaccard between folds: 0.0825219823924942; locked olfactory receptor genes: 0.0 \\
+ALT proxy (gliomas + sarcomas) & released & top30 outer fold olfactory receptor: 10.0 \\
+ALT proxy (gliomas + sarcomas) & filtered & top30 outer fold olfactory receptor: 0.0 \\
+TERT expression proxy &  & candidate genes: 19063.0; olfactory receptor candidates: 411.0; kept genes min: 14660.0; kept genes max: 14680.0; olfactory receptor kept fold1: 2.0; min fraction tpm ge1: 0.2 \\
+TERT expression proxy & released & mean jaccard between folds: 0.0533054001624396; locked olfactory receptor genes: 8.0 \\
+TERT expression proxy & filtered & mean jaccard between folds: 0.0717185239611724; locked olfactory receptor genes: 0.0 \\
+TERT expression proxy & released & top30 outer fold olfactory receptor: 6.0 \\
+TERT expression proxy & filtered & top30 outer fold olfactory receptor: 0.0 \\
+\end{longtable}
+
+% ---- Table S5
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}p{0.08\textwidth}p{0.15\textwidth}p{0.1\textwidth}p{0.2\textwidth}@{}}
+\multicolumn{6}{@{}l}{\textbf{Table S5. Curated panel versus 1,000 random panels (fixed-penalty LR)}} \\
+\toprule
+Task & Evaluation & Panel AUROC & Null median [95th pct] & Random $\geq$ panel & Empirical $p$ [Monte Carlo 95\% CI] \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textbf{Table S5. Curated panel versus 1,000 random panels (fixed-penalty LR) (continued)}} \\
+\toprule
+Task & Evaluation & Panel AUROC & Null median [95th pct] & Random $\geq$ panel & Empirical $p$ [Monte Carlo 95\% CI] \\
+\midrule
+\endhead
+\midrule \multicolumn{6}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & first repeat (released values) & 0.866 & 0.836 [0.869] & 61/1000 & 0.062 [0.048, 0.078] \\
+ALT proxy (gliomas + sarcomas) & all five repeats & 0.870 & 0.844 [0.875] & 88/1000 & 0.089 [0.072, 0.107] \\
+TERT expression proxy & first repeat (released values) & 0.711 & 0.683 [0.707] & 23/1000 & 0.024 [0.015, 0.034] \\
+TERT expression proxy & all five repeats & 0.711 & 0.684 [0.708] & 30/1000 & 0.031 [0.021, 0.043] \\
+\end{longtable}
+
+% ---- Table S6a
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}p{0.06\textwidth}@{}}
+\multicolumn{5}{@{}l}{\textbf{Table S6a. Copy-number controls with region-level exclusions and arm-level summaries}} \\
+\toprule
+Task & Model & Within-cancer AUROC [95\% CI] & Paired $\Delta$ [95\% CI] & $p$ \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S6a. Copy-number controls with region-level exclusions and arm-level summaries (continued)}} \\
+\toprule
+Task & Model & Within-cancer AUROC [95\% CI] & Paired $\Delta$ [95\% CI] & $p$ \\
+\midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & Expression only & 0.924 [0.905, 0.943] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & CNV only & 0.843 [0.811, 0.874] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & CNV only, label loci excluded (gene columns only) & 0.842 [0.811, 0.874] & -0.000 [-0.001, +0.000] vs. CNV only & 0.650 \\
+ALT proxy (gliomas + sarcomas) & Expression + CNV (gene level) & 0.911 [0.888, 0.932] & -0.014 [-0.025, -0.003] vs. Expression only & 0.008 \\
+ALT proxy (gliomas + sarcomas) & Expression residualized for CNV & 0.928 [0.911, 0.947] & +0.004 [-0.000, +0.008] vs. Expression only & 0.088 \\
+ALT proxy (gliomas + sarcomas) & Cancer type only & 0.480 [0.436, 0.526] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & Cancer + molecular subtype only & 0.751 [0.717, 0.785] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & Expression excluding 1p/17p & 0.922 [0.904, 0.942] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & Expression excluding ATRX/DAXX cytobands & 0.924 [0.905, 0.943] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & CNV only (rebuilt matrix) & 0.843 [0.811, 0.874] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & CNV only, label-locus cytobands (Xq21, 6p21) excluded & 0.845 [0.813, 0.877] & +0.002 [+0.000, +0.005] vs. CNV only & 0.048 \\
+ALT proxy (gliomas + sarcomas) & CNV only, label-locus arms (Xq, 6p) excluded & 0.836 [0.803, 0.869] & -0.007 [-0.017, +0.003] vs. CNV only & 0.178 \\
+ALT proxy (gliomas + sarcomas) & CNV only, glioma subtype arms (1p, 19q, 7, 10) excluded & 0.820 [0.785, 0.853] & -0.023 [-0.044, -0.002] vs. CNV only & 0.034 \\
+ALT proxy (gliomas + sarcomas) & CNV arm means only & 0.851 [0.820, 0.880] & +0.008 [-0.011, +0.028] vs. CNV only & 0.428 \\
+ALT proxy (gliomas + sarcomas) & Expression + CNV arm means & 0.925 [0.905, 0.943] & +0.000 [-0.001, +0.001] vs. Expression only & 0.942 \\
+TERT expression proxy & Expression only & 0.803 [0.785, 0.819] & -- & -- \\
+TERT expression proxy & CNV only & 0.600 [0.579, 0.622] & -- & -- \\
+TERT expression proxy & CNV only, label loci excluded (gene columns only) & 0.600 [0.577, 0.622] & -0.000 [-0.003, +0.003] vs. CNV only & 0.794 \\
+TERT expression proxy & Expression + CNV (gene level) & 0.795 [0.776, 0.813] & -0.008 [-0.018, +0.000] vs. Expression only & 0.070 \\
+TERT expression proxy & Expression residualized for CNV & 0.800 [0.782, 0.818] & -0.002 [-0.006, +0.002] vs. Expression only & 0.300 \\
+TERT expression proxy & Cancer type only & 0.472 [0.451, 0.494] & -- & -- \\
+TERT expression proxy & Expression excluding 5p15 & 0.802 [0.784, 0.818] & -- & -- \\
+TERT expression proxy & CNV only, label-locus arm (5p) excluded & 0.598 [0.576, 0.620] & -0.002 [-0.006, +0.002] vs. CNV only & 0.440 \\
+TERT expression proxy & CNV arm means only & 0.589 [0.569, 0.611] & -0.011 [-0.037, +0.014] vs. CNV only & 0.386 \\
+TERT expression proxy & Expression + CNV arm means & 0.803 [0.786, 0.820] & +0.000 [-0.000, +0.001] vs. Expression only & 0.330 \\
+\end{longtable}
+
+% ---- Table S6b
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}p{0.12\textwidth}@{}}
+\multicolumn{3}{@{}l}{\textbf{Table S6b. Copy-number diagnostics}} \\
+\toprule
+Task & Check & Value \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table S6b. Copy-number diagnostics (continued)}} \\
+\toprule
+Task & Check & Value \\
+\midrule
+\endhead
+\midrule \multicolumn{3}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & max |rebuilt - released| CNV-only OOF & 0.000525 \\
+ALT proxy (gliomas + sarcomas) & CNV genes removed: label-locus cytobands (Xq21, 6p21) excluded & 290 \\
+ALT proxy (gliomas + sarcomas) & CNV genes removed: label-locus arms (Xq, 6p) excluded & 922 \\
+ALT proxy (gliomas + sarcomas) & CNV genes removed: glioma subtype arms (1p, 19q, 7, 10) excluded & 3.12e+03 \\
+ALT proxy (gliomas + sarcomas) & ATRX (Xq21.1): median Spearman with genes in Xq21 (n=35) & 0.817 \\
+ALT proxy (gliomas + sarcomas) & ATRX: genes on arm Xq with Spearman > 0.9 & 4 \\
+ALT proxy (gliomas + sarcomas) & DAXX (6p21.32): median Spearman with genes in 6p21 (n=253) & 0.95 \\
+ALT proxy (gliomas + sarcomas) & DAXX: genes on arm 6p with Spearman > 0.9 & 217 \\
+TERT expression proxy & rebuilt CNV matrix verified on the ALT task (same matrix); TERT CNV-only model not refitted & -- \\
+TERT expression proxy & CNV genes removed: label-locus arm (5p) excluded & 118 \\
+TERT expression proxy & TERT (5p15.33): median Spearman with genes in 5p15 (n=49) & 0.95 \\
+TERT expression proxy & TERT: genes on arm 5p with Spearman > 0.9 & 38 \\
+\end{longtable}
+
+% ---- Table S7a
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}p{0.06\textwidth}p{0.06\textwidth}p{0.17\textwidth}p{0.07\textwidth}@{}}
+\multicolumn{7}{@{}l}{\textbf{Table S7a. Locked models against WGS-derived ALT in held-out donors, by cancer type}} \\
+\toprule
+Training task & Locked model & Scope & Donors & WGS ALT & AUROC [95\% CI] & Meets rule \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\textbf{Table S7a. Locked models against WGS-derived ALT in held-out donors, by cancer type (continued)}} \\
+\toprule
+Training task & Locked model & Scope & Donors & WGS ALT & AUROC [95\% CI] & Meets rule \\
+\midrule
+\endhead
+\midrule \multicolumn{7}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & gliomas and sarcomas & 82 & 31 & 0.792 [0.682, 0.891] & yes \\
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & LGG & 18 & 5 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & GBM & 31 & 4 & 0.991 [0.963, 1.000] & no \\
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & SARC & 33 & 22 & 0.504 [0.306, 0.698] & yes \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & gliomas and sarcomas & 82 & 31 & 0.564 [0.417, 0.708] & yes \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & LGG & 18 & 5 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & GBM & 31 & 4 & 0.991 [0.954, 1.000] & no \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & SARC & 33 & 22 & 0.289 [0.120, 0.488] & yes \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & gliomas and sarcomas & 82 & 31 & 0.867 [0.782, 0.937] & yes \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & LGG & 18 & 5 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & GBM & 31 & 4 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & SARC & 33 & 22 & 0.595 [0.388, 0.798] & yes \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & gliomas and sarcomas & 82 & 31 & 0.738 [0.601, 0.859] & yes \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & LGG & 18 & 5 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & GBM & 31 & 4 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & SARC & 33 & 22 & 0.566 [0.368, 0.752] & yes \\
+ALT proxy (pan-cancer) & Curated-panel LR & gliomas and sarcomas & 82 & 31 & 0.488 [0.332, 0.638] & yes \\
+ALT proxy (pan-cancer) & Curated-panel LR & LGG & 18 & 5 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (pan-cancer) & Curated-panel LR & GBM & 31 & 4 & 0.963 [0.889, 1.000] & no \\
+ALT proxy (pan-cancer) & Curated-panel LR & SARC & 33 & 22 & 0.364 [0.161, 0.574] & yes \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & gliomas and sarcomas & 82 & 31 & 0.887 [0.804, 0.954] & yes \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & LGG & 18 & 5 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & GBM & 31 & 4 & 1.000 [1.000, 1.000] & no \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & SARC & 33 & 22 & 0.707 [0.512, 0.868] & yes \\
+\end{longtable}
+
+% ---- Table S7b
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}p{0.06\textwidth}p{0.07\textwidth}p{0.07\textwidth}p{0.07\textwidth}p{0.19\textwidth}p{0.09\textwidth}p{0.09\textwidth}p{0.07\textwidth}@{}}
+\multicolumn{9}{@{}l}{\textbf{Table S7b. Agreement of the Barthel ALT-like label with WGS-derived ALT}} \\
+\toprule
+Scope & Donors & With label & WGS ALT & ALT-like & Both/WGS only/label only/neither & Sensitivity & Specificity & $\kappa$ \\
+\midrule
+\endfirsthead
+\multicolumn{9}{@{}l}{\textbf{Table S7b. Agreement of the Barthel ALT-like label with WGS-derived ALT (continued)}} \\
+\toprule
+Scope & Donors & With label & WGS ALT & ALT-like & Both/WGS only/label only/neither & Sensitivity & Specificity & $\kappa$ \\
+\midrule
+\endhead
+\midrule \multicolumn{9}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+gliomas and sarcomas & 82 & 77 & 29 & 14 & 13/16/1/47 & 0.448 & 0.979 & 0.476 \\
+LGG & 18 & 18 & 5 & 4 & 4/1/0/13 & 0.800 & 1.000 & 0.852 \\
+GBM & 31 & 27 & 3 & 2 & 2/1/0/24 & 0.667 & 1.000 & 0.780 \\
+SARC & 33 & 32 & 21 & 8 & 7/14/1/10 & 0.333 & 0.909 & 0.189 \\
+\end{longtable}
+
+% ---- Table S7c
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}p{0.08\textwidth}p{0.1\textwidth}p{0.22\textwidth}p{0.16\textwidth}@{}}
+\multicolumn{5}{@{}l}{\textbf{Table S7c. Locked TERT-proxy models against WGS TERT DNA alterations}} \\
+\toprule
+Locked model & Donors & TERT altered & Pooled AUROC [95\% CI] & Within-cancer AUROC \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S7c. Locked TERT-proxy models against WGS TERT DNA alterations (continued)}} \\
+\toprule
+Locked model & Donors & TERT altered & Pooled AUROC [95\% CI] & Within-cancer AUROC \\
+\midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+Compact 60-gene signature & 702 & 134 & 0.457 [0.405, 0.512] & 0.522 \\
+Curated-panel LR & 702 & 134 & 0.456 [0.408, 0.503] & 0.597 \\
+Whole-transcriptome LR & 702 & 134 & 0.548 [0.498, 0.595] & 0.725 \\
+\end{longtable}
+
+% ---- Table S8a
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}p{0.06\textwidth}p{0.04\textwidth}p{0.15\textwidth}p{0.1\textwidth}p{0.09\textwidth}@{}}
+\multicolumn{8}{@{}l}{\textbf{Table S8a. Locked models in the Wu 2025 direct-assay atlas}} \\
+\toprule
+Training task & Model & Outcome & Metric & $n$ & Estimate [95\% CI] & Sens. / spec. & Genes present \\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\textbf{Table S8a. Locked models in the Wu 2025 direct-assay atlas (continued)}} \\
+\toprule
+Training task & Model & Outcome & Metric & $n$ & Estimate [95\% CI] & Sens. / spec. & Genes present \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & ALT/ALT-Low vs. TEL (unambiguous lines) & AUROC & 914 & 0.660 [0.517, 0.797] & 0.684 / 0.568 & 57/60 \\
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & ALT/ALT-Low vs. TEL (unambiguous lines) (bone lineage only) & AUROC & 35 & 0.644 [0.400, 0.860] & 0.800 / 0.200 & 57/60 \\
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & C-circle \%DOS16, log2(n+1) & Spearman & 947 & 0.041 [-0.025, 0.104] & -- & 57/60 \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & ALT/ALT-Low vs. TEL (unambiguous lines) & AUROC & 914 & 0.676 [0.539, 0.812] & 1.000 / 0.004 & 62/62 \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & ALT/ALT-Low vs. TEL (unambiguous lines) (bone lineage only) & AUROC & 35 & 0.712 [0.500, 0.900] & 1.000 / 0.000 & 62/62 \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & C-circle \%DOS16, log2(n+1) & Spearman & 947 & 0.044 [-0.017, 0.107] & -- & 62/62 \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & ALT/ALT-Low vs. TEL (unambiguous lines) & AUROC & 914 & 0.808 [0.681, 0.911] & 0.263 / 0.998 & 18,643/19,049 \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & ALT/ALT-Low vs. TEL (unambiguous lines) (bone lineage only) & AUROC & 35 & 0.816 [0.600, 1.000] & 0.400 / 1.000 & 18,643/19,049 \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & C-circle \%DOS16, log2(n+1) & Spearman & 947 & 0.123 [0.059, 0.183] & -- & 18,643/19,049 \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & ALT/ALT-Low vs. TEL (unambiguous lines) & AUROC & 914 & 0.755 [0.608, 0.880] & 0.158 / 0.984 & 58/60 \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & ALT/ALT-Low vs. TEL (unambiguous lines) (bone lineage only) & AUROC & 35 & 0.768 [0.524, 0.964] & 0.300 / 1.000 & 58/60 \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & C-circle \%DOS16, log2(n+1) & Spearman & 947 & -0.028 [-0.092, 0.039] & -- & 58/60 \\
+ALT proxy (pan-cancer) & Curated-panel LR & ALT/ALT-Low vs. TEL (unambiguous lines) & AUROC & 914 & 0.770 [0.649, 0.880] & 1.000 / 0.002 & 62/62 \\
+ALT proxy (pan-cancer) & Curated-panel LR & ALT/ALT-Low vs. TEL (unambiguous lines) (bone lineage only) & AUROC & 35 & 0.704 [0.476, 0.896] & 1.000 / 0.000 & 62/62 \\
+ALT proxy (pan-cancer) & Curated-panel LR & C-circle \%DOS16, log2(n+1) & Spearman & 947 & 0.061 [-0.002, 0.125] & -- & 62/62 \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & ALT/ALT-Low vs. TEL (unambiguous lines) & AUROC & 914 & 0.870 [0.791, 0.938] & 0.158 / 1.000 & 18,657/19,063 \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & ALT/ALT-Low vs. TEL (unambiguous lines) (bone lineage only) & AUROC & 35 & 0.916 [0.788, 1.000] & 0.200 / 1.000 & 18,657/19,063 \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & C-circle \%DOS16, log2(n+1) & Spearman & 947 & 0.056 [-0.009, 0.117] & -- & 18,657/19,063 \\
+TERT expression proxy & Compact 60-gene signature & qTRAP activity \%MCF7, log2(n+1) & Spearman & 947 & 0.294 [0.232, 0.349] & -- & 55/60 \\
+TERT expression proxy & Compact 60-gene signature & qTRAP activity $\geq$ 2\% MCF7 & AUROC & 947 & 0.716 [0.619, 0.807] & 0.974 / 0.188 & 55/60 \\
+TERT expression proxy & Compact 60-gene signature & qTRAP activity $\geq$ 10\% MCF7 & AUROC & 947 & 0.674 [0.611, 0.735] & 0.980 / 0.140 & 55/60 \\
+TERT expression proxy & Curated-panel LR & qTRAP activity \%MCF7, log2(n+1) & Spearman & 947 & 0.211 [0.145, 0.272] & -- & 62/62 \\
+TERT expression proxy & Curated-panel LR & qTRAP activity $\geq$ 2\% MCF7 & AUROC & 947 & 0.747 [0.664, 0.828] & 0.505 / 0.844 & 62/62 \\
+TERT expression proxy & Curated-panel LR & qTRAP activity $\geq$ 10\% MCF7 & AUROC & 947 & 0.641 [0.577, 0.707] & 0.509 / 0.656 & 62/62 \\
+TERT expression proxy & Whole-transcriptome LR & qTRAP activity \%MCF7, log2(n+1) & Spearman & 947 & 0.438 [0.383, 0.490] & -- & 18,657/19,063 \\
+TERT expression proxy & Whole-transcriptome LR & qTRAP activity $\geq$ 2\% MCF7 & AUROC & 947 & 0.738 [0.652, 0.821] & 0.999 / 0.062 & 18,657/19,063 \\
+TERT expression proxy & Whole-transcriptome LR & qTRAP activity $\geq$ 10\% MCF7 & AUROC & 947 & 0.695 [0.638, 0.754] & 0.999 / 0.022 & 18,657/19,063 \\
+TERT expression proxy & TERT expression alone & qTRAP activity \%MCF7, log2(n+1) & Spearman & 947 & 0.563 [0.512, 0.608] & -- & -- \\
+TERT expression proxy & TERC expression alone & qTRAP activity \%MCF7, log2(n+1) & Spearman & 947 & 0.090 [0.024, 0.154] & -- & -- \\
+\end{longtable}
+
+% ---- Table S8b
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}p{0.07\textwidth}p{0.08\textwidth}p{0.08\textwidth}p{0.08\textwidth}p{0.08\textwidth}p{0.08\textwidth}p{0.08\textwidth}@{}}
+\multicolumn{9}{@{}l}{\textbf{Table S8b. Calibration in the large: TCGA training cohort versus cell lines}} \\
+\toprule
+Training task & Model & Threshold & TCGA prevalence & TCGA mean prob. & TCGA called + & Lines observed + & Lines mean prob. & Lines called + \\
+\midrule
+\endfirsthead
+\multicolumn{9}{@{}l}{\textbf{Table S8b. Calibration in the large: TCGA training cohort versus cell lines (continued)}} \\
+\toprule
+Training task & Model & Threshold & TCGA prevalence & TCGA mean prob. & TCGA called + & Lines observed + & Lines mean prob. & Lines called + \\
+\midrule
+\endhead
+\midrule \multicolumn{9}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & Compact 60-gene signature & 0.524 & 0.295 & 0.387 & 0.322 & 0.021 & 0.493 & 0.435 \\
+ALT proxy (gliomas + sarcomas) & Curated-panel LR & 0.482 & 0.295 & 0.401 & 0.365 & 0.021 & 0.938 & 0.996 \\
+ALT proxy (gliomas + sarcomas) & Whole-transcriptome LR & 0.635 & 0.295 & 0.328 & 0.299 & 0.021 & 0.062 & 0.007 \\
+ALT proxy (pan-cancer) & Compact 60-gene signature & 0.448 & 0.044 & 0.202 & 0.129 & 0.021 & 0.037 & 0.018 \\
+ALT proxy (pan-cancer) & Curated-panel LR & 0.563 & 0.044 & 0.194 & 0.106 & 0.021 & 0.987 & 0.998 \\
+ALT proxy (pan-cancer) & Whole-transcriptome LR & 0.822 & 0.044 & 0.072 & 0.049 & 0.021 & 0.036 & 0.003 \\
+TERT expression proxy & Compact 60-gene signature & 0.510 & 0.732 & 0.573 & 0.632 & 0.966 & 0.885 & 0.968 \\
+TERT expression proxy & Curated-panel LR & 0.426 & 0.732 & 0.601 & 0.682 & 0.966 & 0.424 & 0.493 \\
+TERT expression proxy & Whole-transcriptome LR & 0.462 & 0.732 & 0.678 & 0.709 & 0.966 & 0.983 & 0.997 \\
+\end{longtable}
+
+% ---- Table S8c
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}p{0.19\textwidth}p{0.2\textwidth}p{0.06\textwidth}@{}}
+\multicolumn{5}{@{}l}{\textbf{Table S8c. Cross-validated benchmark of the gene-only specification used by the locked models}} \\
+\toprule
+Task & Model & Within-cancer AUROC [95\% CI] & $\Delta$ vs. with cancer type [95\% CI] & $p$ \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S8c. Cross-validated benchmark of the gene-only specification used by the locked models (continued)}} \\
+\toprule
+Task & Model & Within-cancer AUROC [95\% CI] & $\Delta$ vs. with cancer type [95\% CI] & $p$ \\
+\midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & Cancer type only & 0.482 [0.438, 0.528] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (panel) & 0.873 [0.844, 0.901] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (whole transcriptome) & 0.926 [0.907, 0.944] & -- & -- \\
+ALT proxy (gliomas + sarcomas) & LR (panel), genes only & 0.872 [0.843, 0.900] & -0.001 [-0.003, +0.001] & 0.360 \\
+ALT proxy (gliomas + sarcomas) & LR (whole transcriptome), genes only & 0.926 [0.908, 0.945] & +0.000 [-0.001, +0.002] & 0.826 \\
+TERT expression proxy & Cancer type only & 0.470 [0.449, 0.493] & -- & -- \\
+TERT expression proxy & LR (panel) & 0.711 [0.689, 0.732] & -- & -- \\
+TERT expression proxy & LR (whole transcriptome) & 0.810 [0.792, 0.826] & -- & -- \\
+TERT expression proxy & LR (panel), genes only & 0.702 [0.679, 0.723] & -0.009 [-0.018, -0.000] & 0.042 \\
+TERT expression proxy & LR (whole transcriptome), genes only & 0.809 [0.792, 0.826] & -0.000 [-0.000, +0.000] & 0.360 \\
+\end{longtable}
+
+% ---- Table S9a
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}p{0.09\textwidth}p{0.17\textwidth}@{}}
+\multicolumn{5}{@{}l}{\textbf{Table S9a. Cross-validated ALT-proxy scores with one label component held fixed}} \\
+\toprule
+Task & Contrast & Model & $n$ (target) & Within-cancer AUROC [95\% CI] \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S9a. Cross-validated ALT-proxy scores with one label component held fixed (continued)}} \\
+\toprule
+Task & Contrast & Model & $n$ (target) & Within-cancer AUROC [95\% CI] \\
+\midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ALT proxy (gliomas + sarcomas) & ATRX/DAXX altered vs. wild type, among TERT-non-expressing tumours & LR (panel) & 427 (257) & 0.740 [0.680, 0.794] \\
+ALT proxy (gliomas + sarcomas) & ATRX/DAXX altered vs. wild type, among TERT-non-expressing tumours & LR (signature, K=60) & 427 (257) & 0.763 [0.699, 0.825] \\
+ALT proxy (gliomas + sarcomas) & ATRX/DAXX altered vs. wild type, among TERT-non-expressing tumours & LR (whole transcriptome) & 427 (257) & 0.813 [0.761, 0.861] \\
+ALT proxy (gliomas + sarcomas) & TERT non-expressing vs. expressing, among ATRX/DAXX-altered tumours & LR (panel) & 280 (257) & 0.657 [0.534, 0.783] \\
+ALT proxy (gliomas + sarcomas) & TERT non-expressing vs. expressing, among ATRX/DAXX-altered tumours & LR (signature, K=60) & 280 (257) & 0.771 [0.667, 0.852] \\
+ALT proxy (gliomas + sarcomas) & TERT non-expressing vs. expressing, among ATRX/DAXX-altered tumours & LR (whole transcriptome) & 280 (257) & 0.772 [0.669, 0.867] \\
+ALT proxy (gliomas + sarcomas) & ATRX/DAXX altered vs. wild type, among TERT-expressing tumours & LR (panel) & 445 (23) & 0.846 [0.733, 0.936] \\
+ALT proxy (gliomas + sarcomas) & ATRX/DAXX altered vs. wild type, among TERT-expressing tumours & LR (signature, K=60) & 445 (23) & 0.876 [0.766, 0.955] \\
+ALT proxy (gliomas + sarcomas) & ATRX/DAXX altered vs. wild type, among TERT-expressing tumours & LR (whole transcriptome) & 445 (23) & 0.847 [0.712, 0.947] \\
+ALT proxy (gliomas + sarcomas) & TERT non-expressing vs. expressing, among ATRX/DAXX-wild-type tumours & LR (panel) & 592 (170) & 0.613 [0.545, 0.679] \\
+ALT proxy (gliomas + sarcomas) & TERT non-expressing vs. expressing, among ATRX/DAXX-wild-type tumours & LR (signature, K=60) & 592 (170) & 0.702 [0.635, 0.762] \\
+ALT proxy (gliomas + sarcomas) & TERT non-expressing vs. expressing, among ATRX/DAXX-wild-type tumours & LR (whole transcriptome) & 592 (170) & 0.690 [0.618, 0.753] \\
+ALT proxy (pan-cancer) & ATRX/DAXX altered vs. wild type, among TERT-non-expressing tumours & LR (panel) & 1818 (301) & 0.732 [0.669, 0.803] \\
+ALT proxy (pan-cancer) & ATRX/DAXX altered vs. wild type, among TERT-non-expressing tumours & LR (signature, K=60) & 1818 (301) & 0.677 [0.586, 0.774] \\
+ALT proxy (pan-cancer) & ATRX/DAXX altered vs. wild type, among TERT-non-expressing tumours & LR (whole transcriptome) & 1818 (301) & 0.727 [0.632, 0.815] \\
+ALT proxy (pan-cancer) & TERT non-expressing vs. expressing, among ATRX/DAXX-altered tumours & LR (panel) & 511 (301) & 0.675 [0.547, 0.791] \\
+ALT proxy (pan-cancer) & TERT non-expressing vs. expressing, among ATRX/DAXX-altered tumours & LR (signature, K=60) & 511 (301) & 0.722 [0.617, 0.830] \\
+ALT proxy (pan-cancer) & TERT non-expressing vs. expressing, among ATRX/DAXX-altered tumours & LR (whole transcriptome) & 511 (301) & 0.759 [0.646, 0.863] \\
+ALT proxy (pan-cancer) & ATRX/DAXX altered vs. wild type, among TERT-expressing tumours & LR (panel) & 4970 (210) & 0.584 [0.540, 0.630] \\
+ALT proxy (pan-cancer) & ATRX/DAXX altered vs. wild type, among TERT-expressing tumours & LR (signature, K=60) & 4970 (210) & 0.567 [0.518, 0.613] \\
+ALT proxy (pan-cancer) & ATRX/DAXX altered vs. wild type, among TERT-expressing tumours & LR (whole transcriptome) & 4970 (210) & 0.575 [0.523, 0.625] \\
+ALT proxy (pan-cancer) & TERT non-expressing vs. expressing, among ATRX/DAXX-wild-type tumours & LR (panel) & 6277 (1517) & 0.562 [0.537, 0.587] \\
+ALT proxy (pan-cancer) & TERT non-expressing vs. expressing, among ATRX/DAXX-wild-type tumours & LR (signature, K=60) & 6277 (1517) & 0.572 [0.546, 0.597] \\
+ALT proxy (pan-cancer) & TERT non-expressing vs. expressing, among ATRX/DAXX-wild-type tumours & LR (whole transcriptome) & 6277 (1517) & 0.610 [0.585, 0.635] \\
+\end{longtable}
+
+% ---- Table S9b
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}p{0.06\textwidth}p{0.08\textwidth}p{0.08\textwidth}p{0.1\textwidth}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\multicolumn{8}{@{}l}{\textbf{Table S9b. Gene-level associations with TCGA proxy labels versus direct assays in cell lines}} \\
+\toprule
+Proxy (TCGA) & Assay (Wu 2025) & Genes & $\rho$ label vs. assay & $\rho$ score vs. assay & Top-100 overlap (chance) & Top-500 overlap (chance) & Rank for assay \\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\textbf{Table S9b. Gene-level associations with TCGA proxy labels versus direct assays in cell lines (continued)}} \\
+\toprule
+Proxy (TCGA) & Assay (Wu 2025) & Genes & $\rho$ label vs. assay & $\rho$ score vs. assay & Top-100 overlap (chance) & Top-500 overlap (chance) & Rank for assay \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+TERT expression proxy & qTRAP activity & 18,606 & 0.425 & 0.450 & 1 (0.5) & 31 (13.4) & TERT 1, ATRX 7875, DAXX 3465 \\
+ALT proxy (gliomas + sarcomas) & C-circle abundance & 18,593 & 0.119 & 0.108 & 1 (0.5) & 21 (13.4) & TERT 1, ATRX 829, DAXX 5135 \\
+ALT proxy (gliomas + sarcomas) & ALT vs. TEL category & 18,593 & 0.104 & 0.093 & 1 (0.5) & 25 (13.4) & TERT 1, ATRX 856, DAXX 15098 \\
+ALT proxy (pan-cancer) & C-circle abundance & 18,606 & 0.146 & 0.195 & 1 (0.5) & 26 (13.4) & TERT 1, ATRX 831, DAXX 5138 \\
+ALT proxy (pan-cancer) & ALT vs. TEL category & 18,606 & 0.128 & 0.185 & 1 (0.5) & 22 (13.4) & TERT 1, ATRX 857, DAXX 15104 \\
+\end{longtable}
+
+% ---- Table S9c
+\begin{longtable}{@{}p{0.07\textwidth}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}>{\raggedright\arraybackslash}p{0.06666666666666667\textwidth}@{}}
+\multicolumn{14}{@{}l}{\textbf{Table S9c. ATRX and DAXX immunoblots in the Wu 2025 atlas}} \\
+\toprule
+Protein & Immunoblot & n & ALT or ALT Low & TEL & median c circle log2 & median ATRX mRNA log2TPM & median score: alt: Compact 60-gene signature & median score: alt: Curated-panel LR & median score: alt: Whole-transcriptome LR & median score: alt pan: Compact 60-gene signature & median score: alt pan: Curated-panel LR & median score: alt pan: Whole-transcriptome LR & median DAXX mRNA log2TPM \\
+\midrule
+\endfirsthead
+\multicolumn{14}{@{}l}{\textbf{Table S9c. ATRX and DAXX immunoblots in the Wu 2025 atlas (continued)}} \\
+\toprule
+Protein & Immunoblot & n & ALT or ALT Low & TEL & median c circle log2 & median ATRX mRNA log2TPM & median score: alt: Compact 60-gene signature & median score: alt: Curated-panel LR & median score: alt: Whole-transcriptome LR & median score: alt pan: Compact 60-gene signature & median score: alt pan: Curated-panel LR & median score: alt pan: Whole-transcriptome LR & median DAXX mRNA log2TPM \\
+\midrule
+\endhead
+\midrule \multicolumn{14}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+ATRX & Negative & 7 & 7 & 0 & 7.43 & 4.09 & 0.898 & 0.998 & 0.573 & 0.163 & 1 & 0.522 & -- \\
+ATRX & Positive & 63 & 12 & 28 & 0.514 & 4.67 & 0.486 & 0.968 & 0.0365 & 0.0107 & 0.998 & 0.0173 & -- \\
+DAXX & Negative & 1 & 1 & 0 & 8.08 & -- & 0.509 & 0.997 & 0.832 & 0.000559 & 1 & 0.328 & 5.7 \\
+DAXX & Positive & 69 & 18 & 28 & 0.792 & -- & 0.519 & 0.97 & 0.039 & 0.0171 & 0.999 & 0.0182 & 6.32 \\
+\end{longtable}
+
+% ---- Table S9d
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}p{0.06\textwidth}p{0.06\textwidth}p{0.2\textwidth}@{}}
+\multicolumn{5}{@{}l}{\textbf{Table S9d. Exploratory: TERRA detection (Barthel et al.) versus WGS-derived ALT}} \\
+\toprule
+Comparison & Scope & $n$ & ALT & AUROC [95\% CI] \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S9d. Exploratory: TERRA detection (Barthel et al.) versus WGS-derived ALT (continued)}} \\
+\toprule
+Comparison & Scope & $n$ & ALT & AUROC [95\% CI] \\
+\midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+TERRA detected vs. WGS ALT & all donors & 635 & 73 & 0.570 [0.516, 0.623] \\
+TERRA detected vs. WGS ALT & gliomas and sarcomas & 77 & 29 & 0.636 [0.546, 0.722] \\
+TERRA detected vs. WGS ALT & LGG & 18 & 5 & 0.608 [0.346, 0.846] \\
+TERRA detected vs. WGS ALT & GBM & 27 & 3 & 0.583 [0.521, 0.667] \\
+TERRA detected vs. WGS ALT & SARC & 32 & 21 & 0.749 [0.589, 0.909] \\
+log10 library size vs. TERRA detected (TCGA, within cancer) & 31 cancer types & 6786 & -- & 0.531 [0.517, 0.547] \\
+TERRA detected vs. ALT-like label (TCGA) & LGG & 494 & 191 & 0.700 \\
+TERRA detected vs. ALT-like label (TCGA) & GBM & 135 & 5 & 0.642 \\
+TERRA detected vs. ALT-like label (TCGA) & SARC & 243 & 61 & 0.577 \\
+\end{longtable}
+
+% ---- Table S9e
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}p{0.08\textwidth}p{0.15\textwidth}@{}}
+\multicolumn{4}{@{}l}{\textbf{Table S9e. Median cross-validated whole-transcriptome ALT-proxy probability in LGG, by glioma subtype and label group}} \\
+\toprule
+Glioma subtype & Label group & $n$ & Median probability \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textbf{Table S9e. Median cross-validated whole-transcriptome ALT-proxy probability in LGG, by glioma subtype and label group (continued)}} \\
+\toprule
+Glioma subtype & Label group & $n$ & Median probability \\
+\midrule
+\endhead
+\midrule \multicolumn{4}{r@{}}{Continued on next page} \\
+\endfoot
+\botrule
+\endlastfoot
+Classic-like & ATRX/DAXX wt, TERT expr & 21 & 0.03 \\
+Classic-like & ATRX/DAXX wt, TERT non-expr & 2 & 0.01 \\
+Codel & ATRX/DAXX alt, TERT expr & 2 & 0.02 \\
+Codel & ATRX/DAXX alt, TERT non-expr (ALT-like) & 1 & 0.09 \\
+Codel & ATRX/DAXX wt, TERT expr & 157 & 0.03 \\
+Codel & ATRX/DAXX wt, TERT non-expr & 7 & 0.02 \\
+G-CIMP-high & ATRX/DAXX alt, TERT expr & 9 & 0.84 \\
+G-CIMP-high & ATRX/DAXX alt, TERT non-expr (ALT-like) & 177 & 0.91 \\
+G-CIMP-high & ATRX/DAXX wt, TERT expr & 14 & 0.37 \\
+G-CIMP-high & ATRX/DAXX wt, TERT non-expr & 27 & 0.88 \\
+G-CIMP-low & ATRX/DAXX alt, TERT expr & 1 & 0.67 \\
+G-CIMP-low & ATRX/DAXX alt, TERT non-expr (ALT-like) & 8 & 0.83 \\
+G-CIMP-low & ATRX/DAXX wt, TERT expr & 1 & 0.63 \\
+G-CIMP-low & ATRX/DAXX wt, TERT non-expr & 1 & 0.92 \\
+Mesenchymal-like & ATRX/DAXX wt, TERT expr & 39 & 0.03 \\
+Mesenchymal-like & ATRX/DAXX wt, TERT non-expr & 5 & 0.04 \\
+PA-like & ATRX/DAXX alt, TERT expr & 1 & 0.27 \\
+PA-like & ATRX/DAXX alt, TERT non-expr (ALT-like) & 5 & 0.26 \\
+PA-like & ATRX/DAXX wt, TERT expr & 7 & 0.17 \\
+PA-like & ATRX/DAXX wt, TERT non-expr & 9 & 0.12 \\
+\end{longtable}

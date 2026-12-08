@@ -1,0 +1,43 @@
+group,cohort,n,positives,positive_class,note
+TCGA,Barthel et al. paired set,8953,,,one tumour per patient
+TCGA,Paired set with Toil RNA-seq,8254,,,31 cancer types
+TCGA,Extended set with RNA-seq (TMM annotation available),6788,301.0,ALT-like,TERT-expressing: 4970
+TCGA TERT label provenance,TERT non-expressing tumours (extended set with RNA-seq),1818,1350.0,TERT value exactly 0,maximum TERT value among non-expressing tumours: 0.0490
+TCGA TERT label provenance,TERT-expressing tumours (extended set with RNA-seq),4970,546.0,TERT value at or below the non-expressing maximum,
+TCGA benchmark,"ALT proxy, primary cohort (LGG, GBM, SARC)",872,257.0,ALT-like,3 cancer types
+TCGA benchmark,  ALT proxy cohort: LGG,494,191.0,ALT-like,enters within-cancer AUROC
+TCGA benchmark,  ALT proxy cohort: GBM,135,5.0,ALT-like,fewer than 10 in a class: excluded from within-cancer AUROC
+TCGA benchmark,  ALT proxy cohort: SARC,243,61.0,ALT-like,enters within-cancer AUROC
+TCGA benchmark,ALT proxy without ATRX/DAXX inputs (ablation),872,257.0,ALT-like,3 cancer types
+TCGA benchmark,"ALT proxy, pan-cancer (secondary)",6788,301.0,ALT-like,31 cancer types
+TCGA benchmark,TERT expression proxy (all cancers),6788,4970.0,TERT expressed,31 cancer types
+TCGA benchmark,  TERT proxy: cancer types entering within-cancer AUROC,22,,,"ACC, BLCA, BRCA, CHOL, ESCA, GBM, HNSC, KICH, KIRC, KIRP, LAML, LGG, LIHC, LUAD, PAAD, PCPG, PRAD, SARC, SKCM, STAD, THCA, UVM"
+TCGA benchmark,TERT expression proxy without 5p15 genes,6788,4970.0,TERT expressed,31 cancer types
+TCGA benchmark,WGS ALT phenotype (direct training),697,79.0,WGS ALT probability > 0.5,21 cancer types
+TCGA benchmark,Telomere length (WGS and low-pass samples),1698,,,24 cancer types
+Copy-number controls,"ALT proxy, tumours with matched GISTIC2 copy number",872,257.0,ALT-like,"17243 expression genes, 17244 CNV genes"
+Copy-number controls,"TERT proxy, tumours with matched GISTIC2 copy number",6729,4917.0,TERT expressed,"17243 expression genes, 17244 CNV genes"
+Locked-model training,ALT signature (PCAWG donors excluded),794,243.0,,
+Locked-model training,ALT signature (all tumours; cell-line scoring),872,257.0,,
+Locked-model training,Pan-cancer ALT signature (PCAWG donors excluded),6149,284.0,,
+Locked-model training,Pan-cancer ALT signature (all tumours; cell-line scoring),6788,301.0,,
+Locked-model training,TERT proxy signature (PCAWG donors excluded),6149,4511.0,,
+Locked-model training,TERT proxy signature (all tumours; cell-line scoring),6788,4970.0,,
+PCAWG-TCGA donors,Donors mapped to TCGA barcodes with Toil RNA-seq,702,134.0,TERT DNA alteration,690 also in the Barthel paired set
+PCAWG-TCGA donors,With a WGS ALT probability,697,79.0,ALT probability > 0.5,5 donors without a probability excluded
+PCAWG-TCGA donors,Gliomas and sarcomas with a WGS ALT probability,82,31.0,ALT probability > 0.5,
+PCAWG-TCGA donors,  LGG,18,5.0,ALT probability > 0.5,
+PCAWG-TCGA donors,  GBM,31,4.0,ALT probability > 0.5,
+PCAWG-TCGA donors,  SARC,33,22.0,ALT probability > 0.5,
+Wu 2025 cell lines,Assayed lines in the atlas,976,,,
+Wu 2025 cell lines,Matched to Cell Model Passports RNA-seq,947,,,
+Wu 2025 cell lines,Unambiguous ALT/ALT-Low versus TEL,914,19.0,ALT or ALT-Low,"double-positive, double-negative and Other lines excluded"
+Wu 2025 cell lines,qTRAP activity >= 2% of MCF7 (primary),947,915.0,qTRAP >= 2%,
+Wu 2025 cell lines,qTRAP activity >= 10% of MCF7 (sensitivity),947,854.0,qTRAP >= 10%,
+Wu 2025 cell lines,Continuous C-circle measurement,947,,,
+Legacy enzymatic panels,bladder cell lines with CCLE expression,9,,,
+Legacy enzymatic panels,lung cell lines with CCLE expression,15,,,
+Survival (primary models),"ALT proxy score, GBM",134,,,"complete cases; events: OS age + sex 106, OS age + sex + glioma subtype 106, PFI age + sex 105, PFI age + sex + glioma subtype 105"
+Survival (primary models),"ALT proxy score, LGG",490,,,"complete cases; events: OS age + sex 118, PFI age + sex 185, PFI age + sex + glioma subtype 185"
+Survival (primary models),"ALT proxy score, SARC",243,,,"complete cases; events: OS age + sex 91, PFI age + sex 131"
+Survival (primary models),"TERT proxy score, pan-cancer",6666,,,"complete cases; events: OS age + sex 1932, PFI age + sex 2173"

@@ -130,9 +130,12 @@ def external(lab, expr, ext):
                                          threshold=locked.get("deployment", {}).get("threshold"),
                                          task=task, label_source=label, scope=f"cancer:{cancer_name}"))
         if task in ("alt", "alt_pan"):       # how well does the training label itself agree with WGS?
-            rows.append(_auc_row("Barthel genotype label", target,
-                                 lab.set_index("patient").reindex(e.patient)["y_alt"].fillna(0).values,
-                                 e.cancer.values, task=task, label_source=label))
+            # Donors without a Barthel label (outside the extended set) are excluded rather than counted as
+            # label-negative (corrected in v1.1.0; v1.0.1 coded them 0).
+            barthel = lab.set_index("patient").reindex(e.patient)["y_alt"].values.astype(float)
+            has = np.isfinite(barthel)
+            rows.append(_auc_row("Barthel genotype label", target[has], barthel[has], e.cancer.values[has],
+                                 task=task, label_source=label))
         print(pd.DataFrame(rows)[lambda r: r.task == task][["model", "n", "n_pos", "AUROC", "within_AUROC"]]
               .round(3).to_string(index=False), flush=True)
     out = pd.DataFrame(rows)

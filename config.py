@@ -61,8 +61,15 @@ WU2025_ASSAYS = (_NATURE +
 CMP_RNASEQ = "https://cog.sanger.ac.uk/cmp/download/rnaseq_all_20220624.zip"
 CMP_RNASEQ_MEMBER = "rnaseq_tpm_20220624.csv"
 # Whole transcriptome: the Toil TPM matrix is downloaded once and reduced to protein-coding genes.
-TOIL_MATRIX = "https://toil-xena-hub.s3.us-east-1.amazonaws.com/download/tcga_RSEM_gene_tpm.gz"   # ~740 MB
-TOIL_PROBEMAP = "https://toil-xena-hub.s3.us-east-1.amazonaws.com/download/probeMap%2Fgencode.v23.annotation.gene.probemap"
+# The direct S3 object URLs used until v1.0.1 now return HTTP 403; the hub's download endpoint redirects to a
+# signed URL for the same files (dataset tcga_RSEM_gene_tpm, TOIL RSEM TPM, version 2016-09-01).
+TOIL_MATRIX = "https://toil.xenahubs.net/download/tcga_RSEM_gene_tpm.gz"   # ~740 MB
+TOIL_PROBEMAP = "https://toil.xenahubs.net/download/probeMap/gencode.v23.annotation.gene.probemap"
+# First revision: RSEM expected counts of the same compendium (library size) and the GISTIC2 gene-level matrix as one
+# file (identical values to the per-field Xena queries of data_build.main_cnv).
+TOIL_COUNTS = "https://toil.xenahubs.net/download/tcga_gene_expected_count.gz"                     # ~743 MB
+TCGA_GENE_CNV_FILE = ("https://tcga.xenahubs.net/download/TCGA.PANCAN.sampleMap/"
+                      "Gistic2_CopyNumber_Gistic2_all_data_by_genes.gz")                            # ~468 MB
 HGNC_COMPLETE = "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
 # Clinical endpoints (TCGA Pan-Cancer Clinical Data Resource, Liu et al. 2018) and PCAWG expression
 PANCAN_SURVIVAL = "Survival_SupplementalTable_S1_20171025_xena_sp"

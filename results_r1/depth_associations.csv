@@ -1,0 +1,31 @@
+task,variable,versus,metric,estimate,lo,hi,n,cancers,tumours_without_expected_counts
+tel,log10 library size,label,within-cancer AUROC,0.5596755472459269,0.5382033499162147,0.5810616848928899,6786,22.0,2.0
+tel,log10 library size,OOF score: LR (panel),within-cancer Spearman,-0.05307449927139908,-0.07665043592728318,-0.02938582061937325,6753,,
+tel,log10 library size,OOF score: MLP tuned (panel),within-cancer Spearman,-0.029150266232423235,-0.05280803328112935,-0.0054746447039686124,6753,,
+tel,log10 library size,"OOF score: LR (signature, K=60)",within-cancer Spearman,0.05544810444911774,0.03131485807888836,0.08017321404628971,6753,,
+tel,log10 library size,OOF score: LR (whole transcriptome),within-cancer Spearman,0.05990590455889293,0.03473887104056774,0.08395031028032554,6753,,
+tel,detected genes (TPM > 0),label,within-cancer AUROC,0.5827369805871413,0.5613183003102652,0.6045093158105813,6786,22.0,2.0
+tel,detected genes (TPM > 0),OOF score: LR (panel),within-cancer Spearman,0.10313661249119349,0.07785264470586432,0.12627433210391062,6753,,
+tel,detected genes (TPM > 0),OOF score: MLP tuned (panel),within-cancer Spearman,0.07823998415517727,0.05332373114561222,0.10144141980531637,6753,,
+tel,detected genes (TPM > 0),"OOF score: LR (signature, K=60)",within-cancer Spearman,0.3061304548351507,0.28178271242613606,0.32708059000792944,6753,,
+tel,detected genes (TPM > 0),OOF score: LR (whole transcriptome),within-cancer Spearman,0.17014958973227512,0.1466824737769655,0.19225367058915827,6753,,
+tel,detected genes (TPM >= 1),label,within-cancer AUROC,0.5299569656336408,0.5073506563482685,0.5525521491321461,6786,22.0,2.0
+tel,detected genes (TPM >= 1),OOF score: LR (panel),within-cancer Spearman,0.012630555535847155,-0.010604145645776091,0.035761541652080356,6753,,
+tel,detected genes (TPM >= 1),OOF score: MLP tuned (panel),within-cancer Spearman,-0.020400074154912396,-0.04277550797565277,0.002666603343080497,6753,,
+tel,detected genes (TPM >= 1),"OOF score: LR (signature, K=60)",within-cancer Spearman,0.21338278792561496,0.18897632560218636,0.23583418802371364,6753,,
+tel,detected genes (TPM >= 1),OOF score: LR (whole transcriptome),within-cancer Spearman,0.008380229441745594,-0.014883175495191556,0.031439002131637646,6753,,
+alt,log10 library size,label,within-cancer AUROC,0.48285505669569484,0.43815619010444323,0.527614767431437,872,2.0,0.0
+alt,log10 library size,OOF score: LR (panel),within-cancer Spearman,-0.004276693783723448,-0.06948970487583177,0.0633432871149589,872,,
+alt,log10 library size,OOF score: MLP tuned (panel),within-cancer Spearman,0.023202509236165625,-0.044460674078293426,0.08804082905524914,872,,
+alt,log10 library size,"OOF score: LR (signature, K=60)",within-cancer Spearman,-0.003044058559369037,-0.067784662942039,0.061798311282712994,872,,
+alt,log10 library size,OOF score: LR (whole transcriptome),within-cancer Spearman,-0.05015823889035422,-0.1189240444024864,0.0147744239875867,872,,
+alt,detected genes (TPM > 0),label,within-cancer AUROC,0.4561388282427613,0.4128322968193285,0.49715278053493955,872,2.0,0.0
+alt,detected genes (TPM > 0),OOF score: LR (panel),within-cancer Spearman,-0.006606193628456263,-0.07631020982162401,0.05627880105103684,872,,
+alt,detected genes (TPM > 0),OOF score: MLP tuned (panel),within-cancer Spearman,0.025811648103677837,-0.043049710204176236,0.08863326972572354,872,,
+alt,detected genes (TPM > 0),"OOF score: LR (signature, K=60)",within-cancer Spearman,-0.059059822260635816,-0.13307147720116078,0.005874013639360524,872,,
+alt,detected genes (TPM > 0),OOF score: LR (whole transcriptome),within-cancer Spearman,-0.02781399940445794,-0.09933001720943174,0.04022648432489415,872,,
+alt,detected genes (TPM >= 1),label,within-cancer AUROC,0.4126696848752188,0.37213550577315346,0.45341916878779565,872,2.0,0.0
+alt,detected genes (TPM >= 1),OOF score: LR (panel),within-cancer Spearman,-0.09908183507956372,-0.16591614195948182,-0.03711438092989115,872,,
+alt,detected genes (TPM >= 1),OOF score: MLP tuned (panel),within-cancer Spearman,-0.06644756955169032,-0.12859262357884363,-0.00891930041347189,872,,
+alt,detected genes (TPM >= 1),"OOF score: LR (signature, K=60)",within-cancer Spearman,-0.1892484720318119,-0.2552567266153487,-0.12719430515168267,872,,
+alt,detected genes (TPM >= 1),OOF score: LR (whole transcriptome),within-cancer Spearman,-0.07794962105375684,-0.1458022848085116,-0.01396426448579448,872,,
