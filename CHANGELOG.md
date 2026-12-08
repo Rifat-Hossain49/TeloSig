@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.1.0 (first journal revision)
+## v1.1.0 (2026-12-08, first journal revision)
 
 Analyses, corrections and figures added in response to the first round of peer review (Briefings in
 Bioinformatics, BIB-26-2876). New code is in `revision_r1.py` (outputs in `results_r1/`, additional locked models in
